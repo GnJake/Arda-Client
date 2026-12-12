@@ -2,6 +2,7 @@ package com.gnjake.ardaclient.wheel;
 
 import com.gnjake.ardaclient.ArdaClient;
 import com.gnjake.ardaclient.config.ArdaStore;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -9,7 +10,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import org.lwjgl.glfw.GLFW;
 
 public final class WheelScreen extends Screen {
     private static final int DIM_BACKGROUND = 0x52101415;
@@ -79,7 +79,7 @@ public final class WheelScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (event.key() == InputConstants.KEY_ESCAPE) {
             this.cancel();
         }
 
@@ -97,7 +97,7 @@ public final class WheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             this.cancel();
         }
 

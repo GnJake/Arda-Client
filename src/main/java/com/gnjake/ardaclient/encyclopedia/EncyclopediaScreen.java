@@ -3,6 +3,7 @@ package com.gnjake.ardaclient.encyclopedia;
 import com.gnjake.ardaclient.gui.ArdaButton;
 import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaTheme;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -150,7 +151,7 @@ public final class EncyclopediaScreen extends ArdaPanelScreen {
         }
 
         boolean inList = e.x() >= this.px + 7 && e.x() < this.px + this.pw - 7 && e.y() >= this.py + LIST_TOP && e.y() < this.py + this.ph - LIST_BOTTOM_MARGIN;
-        if (e.button() != 0 || !inList) {
+        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT || !inList) {
             return false;
         }
 

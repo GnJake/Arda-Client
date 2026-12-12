@@ -32,6 +32,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import com.gnjake.ardaclient.wheel.QuickWheel;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -75,8 +76,8 @@ public final class ArdaClient implements ClientModInitializer {
         PriceTooltips.register();
         Category category = Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "controls"));
         wheelKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arda-client.quick_wheel", Type.MOUSE, 2, category));
-        pricingKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arda-client.pricing", Type.KEYSYM, -1, category));
-        dungeonHudKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arda-client.dungeon_hud", Type.KEYSYM, -1, category));
+        pricingKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arda-client.pricing", Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
+        dungeonHudKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.arda-client.dungeon_hud", Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
         ClientReceiveMessageEvents.MODIFY_GAME.register((message, overlay) -> PerfMonitor.time("profit annotate", () -> ProfitEstimator.annotate(message, overlay)));
         ClientReceiveMessageEvents.MODIFY_GAME.register((message, overlay) -> PerfMonitor.time("waypoint annotate", () -> SkirmishWaypoints.annotate(message, overlay)));
         if (SkirmishWaypoints.xaeroInstalled()) {
@@ -130,6 +131,7 @@ public final class ArdaClient implements ClientModInitializer {
         attachHud("ward", WardHud.INSTANCE);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> CurrencyLedger.saveNow());
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> CurrencyLedger.saveNow());
+        ClientLifecycleEvents.CLIENT_STARTED.register(client -> unbindOldKeys(client));
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(
             ClientCommands.literal(MOD_ID)
                 .then(ClientCommands.literal("item").executes(command -> logHeldItem()))
@@ -196,5 +198,25 @@ public final class ArdaClient implements ClientModInitializer {
     private static boolean showHud() {
         Minecraft minecraft = Minecraft.getInstance();
         return minecraft.player != null && !minecraft.gui.hud.isHidden() && !(minecraft.gui.screen() instanceof HudPlacementScreen);
+    }
+
+    /**
+     * Before 26.3 an unbound key was saved as key -1; since then it's 0, and the game crashes reading key -1 when it
+     * checks which keys are held. Any of ours still saved that way is unbound properly.
+     */
+    private static void unbindOldKeys(Minecraft client) {
+        boolean changed = false;
+        for (KeyMapping key : new KeyMapping[]{wheelKey, pricingKey, dungeonHudKey}) {
+            InputConstants.Key bound = InputConstants.getKey(key.saveString());
+            if (bound.getType() == Type.KEYBOARD && bound.getValue() < 0) {
+                key.setKey(InputConstants.UNKNOWN);
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            KeyMapping.resetMapping();
+            client.options.save();
+        }
     }
 }

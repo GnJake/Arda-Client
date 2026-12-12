@@ -7,6 +7,7 @@ import com.gnjake.ardaclient.gui.ArdaButton;
 import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaSlider;
 import com.gnjake.ardaclient.gui.ArdaTheme;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -277,7 +278,7 @@ public final class HudSettingsScreen extends ArdaPanelScreen {
             return true;
         }
 
-        if (event.button() != 0) {
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
             return false;
         }
 

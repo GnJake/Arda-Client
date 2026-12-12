@@ -5,6 +5,7 @@ import com.gnjake.ardaclient.config.ArdaStore;
 import com.gnjake.ardaclient.encyclopedia.EncyclopediaScreen;
 import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaTheme;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -162,7 +163,7 @@ public final class QuickCommandsScreen extends ArdaPanelScreen {
             return true;
         }
 
-        int index = event.button() == 0 ? this.tileAt(event.x(), event.y()) : -1;
+        int index = event.button() == InputConstants.MOUSE_BUTTON_LEFT ? this.tileAt(event.x(), event.y()) : -1;
         if (index < 0) {
             return false;
         }

@@ -1,5 +1,6 @@
 package com.gnjake.ardaclient.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -64,7 +65,7 @@ public abstract class ArdaPanelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
-        if (e.button() == 0 && e.x() > this.px + this.pw - 28 && e.y() > this.py && e.y() < this.py + 25) {
+        if (e.button() == InputConstants.MOUSE_BUTTON_LEFT && e.x() > this.px + this.pw - 28 && e.y() > this.py && e.y() < this.py + 25) {
             this.onClose();
             return true;
         } else {

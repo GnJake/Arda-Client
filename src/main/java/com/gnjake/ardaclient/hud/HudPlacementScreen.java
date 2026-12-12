@@ -3,6 +3,7 @@ package com.gnjake.ardaclient.hud;
 import com.gnjake.ardaclient.config.ArdaStore;
 import com.gnjake.ardaclient.gui.ArdaButton;
 import com.gnjake.ardaclient.gui.ArdaTheme;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -57,7 +58,7 @@ public final class HudPlacementScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
         if (super.mouseClicked(event, twice)) {
             return true;
-        } else if (event.button() != 0) {
+        } else if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
             return false;
         } else {
             long now = System.currentTimeMillis();
@@ -89,7 +90,7 @@ public final class HudPlacementScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (this.dragging != null && event.button() == 0) {
+        if (this.dragging != null && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             this.dragging = null;
             ArdaStore.save();
             return true;

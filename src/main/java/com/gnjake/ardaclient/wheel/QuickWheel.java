@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants.Key;
 import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 public final class QuickWheel {
     private static boolean suppressed;
@@ -41,11 +41,12 @@ public final class QuickWheel {
         try {
             Key bound = InputConstants.getKey(saved);
             if (bound.getType() == Type.MOUSE) {
-                return GLFW.glfwGetMouseButton(minecraft.getWindow().handle(), bound.getValue()) == GLFW.GLFW_PRESS;
+                // SDL numbers mouse buttons from 1, and its button mask has bit (button - 1) set while one is held.
+                return (SDLMouse.nSDL_GetMouseState(0L, 0L) & 1 << bound.getValue() - 1) != 0;
             }
 
-            if (bound.getType() == Type.KEYSYM) {
-                return InputConstants.isKeyDown(minecraft.getWindow(), bound.getValue());
+            if (bound.getType() == Type.KEYBOARD) {
+                return InputConstants.isKeyDown(bound.getValue());
             }
         } catch (Exception ignored) {
             // An unparsable binding just means the key isn't held.

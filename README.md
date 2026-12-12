@@ -20,7 +20,7 @@ when [Meteor Client](https://meteorclient.com/) is installed alongside it.
   a skirmish's X and Z, so waypoints go at Y 80 by default. **Waypoint Settings** (on the wheel, or the Profit
   Estimator's Skirmishes page) chooses the mod and height and removes old skirmish waypoints.
 - **Structures** - Harad's camps, outposts, towers and about 300 tunnel spawners come built in. **Completion** marks a
-  tunnel spawner done when you finish it, until Harad refreshes. With Meteor, the **tunnel-xray** module outlines tunnel
+  tunnel spawner done when you finish it, or when its boss bar shows someone else already has, until Harad refreshes. With Meteor, the **tunnel-xray** module outlines tunnel
   spawners through walls. **Add Camps** (or Outposts, Tunnels, Towers) puts that list on Xaero's map in a waypoint set
   of the same name, and **Add All** puts every structure in an "All Structures" set. **Clear Camps** (and so on) and **Clear All** remove
   those waypoints again, from Xaero or Meteor, leaving waypoints you made yourself.
@@ -31,8 +31,8 @@ when [Meteor Client](https://meteorclient.com/) is installed alongside it.
 - **Magical Ward** - A panel shows your ward charge, which dungeon level you're running, how much ward that level's
   hits took, how much regenerated, and what each food or potion you used (golden apples, Miruvor) gave, read from the item itself, with your last few levels below. It reads the
   boss bar, action bar and sidebar, and shows during a dungeon run or while ward is on screen. Turn it off with **Ward** in HUD Settings. The **WARD LOG** wheel slot lists your recent levels with the ward each one took, regenerated and got from items.
-- **Tunnel pathfinding** - With **Path** on, a particle trail shows the best walking path to the nearest tunnel spawner you
-  haven't completed yet. With Meteor's **tunnel-xray** module on, the path is drawn as highlighted floor blocks instead.
+- **Tunnel pathfinding** - With **Path** on, a particle trail shows the best walking path to the closest tunnel spawner you
+  haven't completed yet, by walking distance. It shows underground below Y 70. With Meteor's **tunnel-xray** module on, the path is drawn as highlighted floor blocks instead.
 - **Currency log** - The currency or Mithril tally in full: totals and hourly rates for each period, the last 12 hours hour by hour, and
   your recent earnings with where each came from.
 - **Dungeon panel** - A compact panel showing open, active, and cooldown status for all 12 dungeon tiers. Updates from
@@ -66,17 +66,17 @@ With Meteor Client installed, Arda Client adds:
 
 ## Requirements
 
-- Minecraft 26.2
-- [Fabric Loader](https://fabricmc.net/use/) 0.19.3 or newer
-- [Fabric API](https://modrinth.com/mod/fabric-api) 0.158.0 or newer
+- Minecraft 26.3
+- [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer
+- [Fabric API](https://modrinth.com/mod/fabric-api) 0.169.0 or newer
 - Java 25
-- Optional: [Meteor Client](https://meteorclient.com/) for 26.2
+- Optional: [Meteor Client](https://meteorclient.com/) for 26.3
 - Optional: [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) (or Better PVP) and
   [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) for skirmish waypoints
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.2.
+1. Install Fabric Loader for Minecraft 26.3.
 2. Download the latest `arda-client` JAR from the
    [releases page](https://github.com/GnJake/Arda-Client/releases).
 3. Put the Arda Client JAR and Fabric API in your `.minecraft/mods` folder. Add Meteor Client too if you use it.

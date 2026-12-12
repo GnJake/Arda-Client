@@ -4,6 +4,7 @@ import com.gnjake.ardaclient.config.ArdaStore;
 import com.gnjake.ardaclient.gui.ArdaButton;
 import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaTheme;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -162,7 +163,7 @@ public final class WheelEditScreen extends ArdaPanelScreen {
             return true;
         }
 
-        int slot = event.button() == 0 ? this.wheelLayout().sectionAt(event.x(), event.y()) : -1;
+        int slot = event.button() == InputConstants.MOUSE_BUTTON_LEFT ? this.wheelLayout().sectionAt(event.x(), event.y()) : -1;
         if (slot < 0) {
             return false;
         }

@@ -8,6 +8,7 @@ import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaTheme;
 import com.gnjake.ardaclient.waypoint.SkirmishWaypoints;
 import com.gnjake.ardaclient.waypoint.WaypointProvider;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -257,7 +258,7 @@ public final class StructureScreen extends ArdaPanelScreen {
 
         int left = this.px + 10;
         int right = this.px + this.pw - 10;
-        if (event.button() != 0 || event.x() < left || event.x() >= right || event.y() < this.listTop - 1) {
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || event.x() < left || event.x() >= right || event.y() < this.listTop - 1) {
             return false;
         }
 

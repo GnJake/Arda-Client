@@ -469,7 +469,7 @@ public final class CurrencyTracker {
         long total = 0L;
         BundleContents bundle = stack.get(DataComponents.BUNDLE_CONTENTS);
         if (bundle != null && !bundle.isEmpty()) {
-            total += bundle.itemCopyStream().mapToLong(inner -> valueAt(inner, depth + 1)).sum();
+            total += bundle.itemCopies().mapToLong(inner -> valueAt(inner, depth + 1)).sum();
         }
 
         ItemContainerContents contents = stack.get(DataComponents.CONTAINER);

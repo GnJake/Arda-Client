@@ -3,11 +3,11 @@ package com.gnjake.ardaclient.structure.dev;
 import com.gnjake.ardaclient.gui.ArdaPanelScreen;
 import com.gnjake.ardaclient.gui.ArdaTheme;
 import com.gnjake.ardaclient.structure.StructureLog;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.BlockPos;
-import org.lwjgl.glfw.GLFW;
 
 /** Asks which tower a right-clicked lodestone belongs to, then logs it there. */
 public final class TowerNumberScreen extends ArdaPanelScreen {
@@ -45,7 +45,7 @@ public final class TowerNumberScreen extends ArdaPanelScreen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER) {
+        if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER) {
             this.save();
             return true;
         }
